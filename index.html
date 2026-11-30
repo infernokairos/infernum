@@ -1048,38 +1048,11 @@
       display: flex;
       align-items: center;
       gap: 1.15rem;
-      padding-left: 4rem;
-    }
-
-    .profile-avatar-wrap {
-      width: 140px;
-      height: 140px;
-      flex-shrink: 0;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      clip-path: polygon(50% 0%, 79% 10%, 98% 35%, 98% 65%, 79% 90%, 50% 100%, 21% 90%, 2% 65%, 2% 35%, 21% 10%);
-      background: transparent;
-      animation: stroke-reveal 1.4s cubic-bezier(0.16, 1, 0.3, 1) both;
-    }
-
-    @keyframes stroke-reveal {
-      0%   { transform: scale(0.82); opacity: 0; }
-      60%  { transform: scale(1.02); opacity: 1; }
-      100% { transform: scale(1);    opacity: 1; }
     }
 
     .profile-header-wrap {
       position: relative;
       display: inline-flex;
-    }
-
-    .profile-avatar {
-      width: 130px;
-      height: 130px;
-      object-fit: cover;
-      display: block;
-      clip-path: polygon(50% 0%, 79% 10%, 98% 35%, 98% 65%, 79% 90%, 50% 100%, 21% 90%, 2% 65%, 2% 35%, 21% 10%);
     }
 
     .profile-id {
@@ -1129,7 +1102,7 @@
 
     .profile-grid {
       display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
+      grid-template-columns: 1fr;
       gap: 0.8rem;
     }
 
@@ -1141,14 +1114,14 @@
       color: var(--text-dim);
       padding-bottom: 0.45rem;
       border-bottom: 1px solid var(--border);
-      margin-bottom: 0.25rem;
+      margin-bottom: 0.35rem;
     }
 
     .profile-kv-list {
       list-style: none;
-      display: flex;
-      flex-direction: column;
-      gap: 0.5rem;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.65rem 1.75rem;
     }
 
     .profile-kv-list li {
@@ -1175,9 +1148,9 @@
 
     .profile-bullets {
       list-style: none;
-      display: flex;
-      flex-direction: column;
-      gap: 0.48rem;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.5rem 1.75rem;
     }
 
     .profile-bullets li {
@@ -1407,6 +1380,8 @@
       }
       .socials-grid,
       .profile-grid,
+      .profile-kv-list,
+      .profile-bullets,
       .cgi-year-cols {
         grid-template-columns: 1fr;
       }
@@ -1498,13 +1473,6 @@
 
       <div class="profile-header-wrap">
         <div class="profile-header">
-              <div class="profile-avatar-wrap">
-                <img
-                  class="profile-avatar"
-                  src="assets/profile_me.jpg"
-                  alt="John Moses Gurala (Inferno Kairos)"
-                />
-              </div>
               <div class="profile-id">
                 <h2 class="profile-name">Inferno Kairos</h2>
                 <span class="profile-sub">Polymath</span>
@@ -1517,9 +1485,7 @@
           <div class="card-inner">
             <span class="profile-block-title">Details</span>
             <ul class="profile-kv-list">
-              <li><span class="profile-kv-label">Given</span><span class="profile-kv-val">John Moses Gurala</span></li>
-              <li><span class="profile-kv-label">Chosen</span><span class="profile-kv-val">Inferno Kairos</span></li>
-              <li><span class="profile-kv-label">Born</span><span class="profile-kv-val">16 July 2006</span></li>
+              <li><span class="profile-kv-label">Born</span><span class="profile-kv-val">16 July 2006 · <span id="age-years">20</span> yrs</span></li>
               <li><span class="profile-kv-label">Place</span><span class="profile-kv-val">Pithapuram, India</span></li>
             </ul>
           </div>
@@ -1554,7 +1520,7 @@
             </li>
             <li class="journey-step">
               <div class="journey-row">
-                <h3 class="journey-title">UCEED / NID — The Enlightenment</h3>
+                <h3 class="journey-title">UCEED / NID</h3>
                 <span class="journey-year">2024 – 2025</span>
               </div>
               <p class="journey-desc">Appeared for UCEED and NID.</p>
@@ -2532,6 +2498,14 @@
       else if (e.key === 'ArrowLeft') stepLightbox(-1);
       else if (e.key === 'ArrowRight') stepLightbox(1);
     });
+
+    const ageEl = document.getElementById('age-years');
+    if (ageEl) {
+      const now = new Date();
+      let age = now.getFullYear() - 2006;
+      if (now.getMonth() < 6 || (now.getMonth() === 6 && now.getDate() < 16)) age--;
+      ageEl.textContent = age;
+    }
   </script>
 
 </body>

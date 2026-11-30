@@ -1,0 +1,768 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Film — Inferno Kairos</title>
+  <link rel="icon" type="image/png" href="../fav.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&family=Outfit:wght@500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #030303;
+      --card: rgba(255, 255, 255, 0.015);
+      --border: rgba(255, 255, 255, 0.08);
+      --border-hover: rgba(255, 255, 255, 0.2);
+      --text: #ffffff;
+      --text-muted: rgba(255, 255, 255, 0.62);
+      --text-dim: rgba(255, 255, 255, 0.34);
+    }
+
+    html, body {
+      min-height: 100%;
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 4.5rem 1.25rem 4rem;
+      background-image: radial-gradient(ellipse 60% 35% at 50% 0%, rgba(255, 255, 255, 0.035), transparent 70%);
+    }
+
+    .shell {
+      width: 100%;
+      max-width: 600px;
+      display: flex;
+      flex-direction: column;
+      gap: 2rem;
+    }
+
+    .top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 1rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .brand-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55rem;
+      text-decoration: none;
+      color: var(--text);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.72rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+    }
+
+    .brand-link:hover { opacity: 0.75; }
+
+    .brand-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #10b981;
+    }
+
+    .film-title-bar {
+      width: 100%;
+      background: transparent;
+      border: none;
+      border-bottom: 1px solid var(--border);
+      padding: 0.45rem 0;
+      color: var(--text);
+      font-family: 'Outfit', sans-serif;
+      font-size: 1rem;
+      font-weight: 500;
+      outline: none;
+      transition: border-color 0.2s ease;
+    }
+
+    .film-title-bar::placeholder {
+      color: var(--text-dim);
+      font-weight: 400;
+    }
+
+    .film-title-bar:focus {
+      border-bottom-color: rgba(255, 255, 255, 0.35);
+    }
+
+    .panel {
+      display: flex;
+      flex-direction: column;
+      gap: 1.75rem;
+    }
+
+    .q-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.66rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--text-dim);
+    }
+
+    .progress-line {
+      width: 100%;
+      height: 1px;
+      background: var(--border);
+      position: relative;
+      margin-top: 0.5rem;
+    }
+
+    .progress-fill {
+      position: absolute;
+      left: 0;
+      top: 0;
+      height: 1px;
+      background: var(--text);
+      transition: width 0.25s ease;
+    }
+
+    .q-body {
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+      min-height: 5.5rem;
+      animation: q-in 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    @keyframes q-in {
+      from { opacity: 0; transform: translateY(4px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .q-title {
+      font-family: 'Outfit', sans-serif;
+      font-size: 1.5rem;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+    }
+
+    .q-prompt {
+      font-size: 0.88rem;
+      line-height: 1.6;
+      color: var(--text-muted);
+    }
+
+    .stars-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+      padding: 0.5rem 0;
+    }
+
+    .stars-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.25rem;
+    }
+
+    .star-btn {
+      appearance: none;
+      background: none;
+      border: none;
+      padding: 0.25rem 0;
+      cursor: pointer;
+      color: rgba(255, 255, 255, 0.14);
+      transition: color 0.12s ease, transform 0.12s ease;
+      display: inline-flex;
+    }
+
+    .star-btn svg {
+      width: 26px;
+      height: 26px;
+      fill: currentColor;
+    }
+
+    .star-btn.is-lit {
+      color: #ffffff;
+    }
+
+    .star-btn:hover {
+      transform: scale(1.12);
+    }
+
+    .score-num {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.72rem;
+      color: var(--text-dim);
+    }
+
+    .score-num strong {
+      color: var(--text);
+      font-weight: 500;
+    }
+
+    .actions {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 0.75rem;
+      border-top: 1px solid var(--border);
+    }
+
+    .actions-right {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+
+    .btn {
+      appearance: none;
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      font-family: 'Inter', sans-serif;
+      font-size: 0.8rem;
+      font-weight: 500;
+      padding: 0.55rem 1rem;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: border-color 0.15s ease, color 0.15s ease, background 0.15s ease;
+    }
+
+    .btn:hover:not(:disabled) {
+      border-color: var(--border-hover);
+      color: var(--text);
+      background: rgba(255, 255, 255, 0.03);
+    }
+
+    .btn:disabled {
+      opacity: 0.25;
+      cursor: default;
+    }
+
+    .btn-next {
+      background: #ffffff;
+      color: #030303;
+      border-color: #ffffff;
+      font-weight: 600;
+    }
+
+    .btn-next:hover:not(:disabled) {
+      background: rgba(255, 255, 255, 0.86);
+      color: #030303;
+      border-color: rgba(255, 255, 255, 0.86);
+    }
+
+    .btn-bare {
+      border-color: transparent;
+      padding-left: 0.4rem;
+      padding-right: 0.4rem;
+    }
+
+    /* ── RESULT VIEW ── */
+    .result-head {
+      display: flex;
+      flex-direction: column;
+      gap: 0.3rem;
+    }
+
+    .result-title {
+      font-family: 'Outfit', sans-serif;
+      font-size: 1.65rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .result-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1rem;
+      padding: 1.25rem 0;
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .metric {
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+    }
+
+    .metric-label {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.62rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--text-dim);
+    }
+
+    .metric-val {
+      font-family: 'Outfit', sans-serif;
+      font-size: 2.25rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1;
+    }
+
+    .metric-sub {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.7rem;
+      color: var(--text-muted);
+    }
+
+    .lb-stars {
+      display: inline-flex;
+      gap: 0.2rem;
+      margin-top: 0.15rem;
+    }
+
+    .lb-stars svg {
+      width: 16px;
+      height: 16px;
+    }
+
+    .kv-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+    }
+
+    .kv-list li {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      font-size: 0.84rem;
+    }
+
+    .kv-name { color: var(--text-muted); }
+    .kv-weight {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.68rem;
+      color: var(--text-dim);
+      margin-left: 0.4rem;
+    }
+    .kv-val {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.8rem;
+      color: var(--text);
+    }
+
+    .review-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      border-top: 1px solid var(--border);
+      padding-top: 0.75rem;
+    }
+
+    .review-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      padding: 0.5rem 0.25rem;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+      font-size: 0.8rem;
+      cursor: pointer;
+    }
+
+    .review-item:hover .review-q { color: var(--text); }
+    .review-q { color: var(--text-muted); transition: color 0.12s ease; }
+    .review-a {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.72rem;
+      color: var(--text);
+      flex-shrink: 0;
+    }
+    .review-a.is-skipped { color: var(--text-dim); }
+
+    [hidden] { display: none !important; }
+
+    @media (max-width: 520px) {
+      body { padding: 2.5rem 1rem 3rem; }
+      .star-btn svg { width: 22px; height: 22px; }
+      .result-grid { grid-template-columns: 1fr; gap: 1.25rem; }
+    }
+  </style>
+</head>
+<body>
+  <main class="shell">
+    <header class="top-bar">
+      <a class="brand-link" href="../">
+        <span class="brand-dot"></span>
+        <span>Inferno Kairos</span>
+      </a>
+      <span class="score-num" id="top-counter">01 / 27</span>
+    </header>
+
+    <input
+      class="film-title-bar"
+      id="film-title"
+      type="text"
+      placeholder="Film title (optional)"
+      autocomplete="off"
+    />
+
+    <!-- QUIZ -->
+    <section class="panel" id="screen-quiz">
+      <div>
+        <div class="q-meta">
+          <span id="q-cat">Design · 4★</span>
+          <span id="q-opt" hidden>Optional</span>
+        </div>
+        <div class="progress-line">
+          <div class="progress-fill" id="progress-fill"></div>
+        </div>
+      </div>
+
+      <div class="q-body">
+        <h1 class="q-title" id="q-title"></h1>
+        <p class="q-prompt" id="q-prompt"></p>
+      </div>
+
+      <div class="stars-wrap">
+        <div class="stars-row" id="stars-row" role="radiogroup" aria-label="Rate 0 to 10 stars"></div>
+        <div class="score-num" id="score-readout"><strong>0</strong> / 10</div>
+      </div>
+
+      <div class="actions">
+        <button class="btn btn-bare" id="btn-prev" type="button">← Back</button>
+        <div class="actions-right">
+          <button class="btn" id="btn-skip" type="button">Skip</button>
+          <button class="btn btn-next" id="btn-next" type="button">Next →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- RESULT -->
+    <section class="panel" id="screen-result" hidden>
+      <div class="result-head">
+        <span class="metric-label">Final Rating</span>
+        <h1 class="result-title" id="res-title">Untitled Film</h1>
+      </div>
+
+      <div class="result-grid">
+        <div class="metric">
+          <span class="metric-label">Total (10-Star Scale)</span>
+          <div class="metric-val" id="res-10">—</div>
+          <span class="metric-sub" id="res-meta">0 / 27 rated</span>
+        </div>
+
+        <div class="metric">
+          <span class="metric-label">Letterboxd (Out of 5)</span>
+          <div class="metric-val" id="res-lb">—</div>
+          <div class="lb-stars" id="res-lb-stars" aria-hidden="true"></div>
+          <span class="metric-sub" id="res-5-exact">— / 5.00</span>
+        </div>
+      </div>
+
+      <ul class="kv-list" id="res-breakdown"></ul>
+
+      <div class="actions">
+        <div class="actions-right">
+          <button class="btn btn-next" id="btn-copy" type="button">Copy</button>
+          <button class="btn" id="btn-review" type="button">Edit Answers</button>
+        </div>
+        <button class="btn btn-bare" id="btn-reset" type="button">Reset</button>
+      </div>
+
+      <ul class="review-list" id="review-list" hidden></ul>
+    </section>
+  </main>
+
+  <script>
+    const CATEGORIES = [
+      { id: 'design', name: 'Design of the Film', weight: 4, label: 'Design · 4★' },
+      { id: 'reason', name: 'Reason of the Film', weight: 4, label: 'Reason · 4★' },
+      { id: 'originality', name: 'Originality Story', weight: 1, label: 'Originality · 1★' }
+    ];
+
+    const QUESTIONS = [
+      // Design (11)
+      { cat: 'design', title: 'Editing and Pacing', prompt: 'Precision of cuts, continuity, rhythm, and pacing.' },
+      { cat: 'design', title: 'Sound Design', prompt: 'Soundscape, foley, and score.' },
+      { cat: 'design', title: 'Dialogue', prompt: 'Naturalness, sharpness, and weight of spoken lines.' },
+      { cat: 'design', title: 'Acting Performance', prompt: 'Truthfulness and range of the performances.' },
+      { cat: 'design', title: 'Entertainment Value', prompt: 'How engaging the experience is from start to finish.' },
+      { cat: 'design', title: 'VFX of the Film', prompt: 'If there is any; otherwise skip.', optional: true },
+      { cat: 'design', title: 'CGI of the Film', prompt: 'If there is any; otherwise skip.', optional: true },
+      { cat: 'design', title: 'Cinematography', prompt: 'Composition, framing, and lighting.' },
+      { cat: 'design', title: 'Design of Characters', prompt: 'Look, wardrobe, and visual character crafting.' },
+      { cat: 'design', title: 'Screenplay', prompt: 'Structure, narrative architecture, and payoff.' },
+      { cat: 'design', title: 'Rendering Quality', prompt: 'Final visual finish, grading, and polish.' },
+
+      // Reason (15)
+      { cat: 'reason', title: 'Psychological Realism', prompt: 'Do characters act out of deep, believable subconscious drives, traumas, and defense mechanisms rather than to make a plot?' },
+      { cat: 'reason', title: 'Challenge to Core Beliefs', prompt: "How effectively does the story test the audience's assumptions about justice, faith, free will, or human nature?" },
+      { cat: 'reason', title: 'Confrontation with the Abyss', prompt: 'Does the film dare to stare directly at absurdity, mortality, and cosmic indifference without offering cheap comfort or a tidy ending?' },
+      { cat: 'reason', title: 'Deconstruction of Ego and Persona', prompt: 'How ruthlessly does it strip away social masks to expose the raw, repressed, and often ugly subconscious drives beneath?' },
+      { cat: 'reason', title: 'Architecture of Dogma and Illusion', prompt: 'How sharply does it dissect the sacred lies, ideologies, religious constructs, or cultural myths people invent to avoid facing reality?' },
+      { cat: 'reason', title: 'Ontological Doubt', prompt: 'Does it destabilize your certainty about consciousness, time, memory, or what separates objective reality from madness?' },
+      { cat: 'reason', title: 'Dialectic of Power and Submission', prompt: 'How honestly does it examine domination, herd mentality, resentment, and the psychological will to control or be controlled?' },
+      { cat: 'reason', title: 'Transgression and Moral Nihilism', prompt: 'Does it step beyond conventional good and evil to test what happens to the psyche when all inherited moral guardrails collapse?' },
+      { cat: 'reason', title: 'Anatomy of Suffering and Desire', prompt: 'Does it treat pain, obsession, and longing as fundamental states of existence rather than problems to be "solved" by the third act?' },
+      { cat: 'reason', title: 'Alienation & Inability to Communicate', prompt: 'How deeply does it capture the fundamental isolation of the individual mind—the chasm between one consciousness and another?' },
+      { cat: 'reason', title: 'Intellectual Honesty', prompt: 'Does the film respect your mind enough to leave you unsettled, haunted, or philosophically provoked rather than artificially uplifted?' },
+      { cat: 'reason', title: 'Phenomenology of Time', prompt: 'Does the film manipulate your actual experience of time—using long takes, silence, or slowness—to force contemplation rather than fast cuts?' },
+      { cat: 'reason', title: 'The Unsaid and the Void', prompt: 'What does the film intentionally refuse to show, explain, or resolve, allowing silence and absence to carry the heaviest philosophical weight?' },
+      { cat: 'reason', title: 'Temporality vs. Permanence', prompt: 'Is the film trapped in the fleeting anxieties of its era, or does it speak to an eternal human truth that would resonate centuries from now?' },
+      { cat: 'reason', title: 'The Corruption of Language', prompt: 'Does the film expose how words themselves fail, deceive, or imprison thought—showing speech as a shield against what characters actually are?' },
+
+      // Originality (1)
+      { cat: 'originality', title: 'Originality of Story', prompt: 'How original and singular is the core story?' }
+    ];
+
+    const answers = new Array(QUESTIONS.length).fill(null);
+    let idx = 0;
+    let hover = null;
+    let advanceTimer = null;
+
+    const filmTitle = document.getElementById('film-title');
+    const topCounter = document.getElementById('top-counter');
+    const screenQuiz = document.getElementById('screen-quiz');
+    const screenResult = document.getElementById('screen-result');
+    const qCat = document.getElementById('q-cat');
+    const qOpt = document.getElementById('q-opt');
+    const progressFill = document.getElementById('progress-fill');
+    const qTitle = document.getElementById('q-title');
+    const qPrompt = document.getElementById('q-prompt');
+    const starsRow = document.getElementById('stars-row');
+    const scoreReadout = document.getElementById('score-readout');
+    const btnPrev = document.getElementById('btn-prev');
+    const btnSkip = document.getElementById('btn-skip');
+    const btnNext = document.getElementById('btn-next');
+    const btnCopy = document.getElementById('btn-copy');
+    const btnReview = document.getElementById('btn-review');
+    const btnReset = document.getElementById('btn-reset');
+    const reviewList = document.getElementById('review-list');
+
+    const STAR_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.25l2.92 6.18 6.8.91-4.96 4.74 1.24 6.75L12 17.57l-6 3.26 1.24-6.75L2.28 9.34l6.8-.91L12 2.25z"/></svg>';
+
+    const starBtns = [];
+    for (let n = 1; n <= 10; n++) {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'star-btn';
+      b.setAttribute('aria-label', `${n} stars`);
+      b.innerHTML = STAR_SVG;
+      b.addEventListener('mouseenter', () => { hover = n; paintStars(); });
+      b.addEventListener('mouseleave', () => { hover = null; paintStars(); });
+      b.addEventListener('click', () => {
+        clearTimeout(advanceTimer);
+        answers[idx] = n;
+        paintStars();
+        advanceTimer = setTimeout(commitAndNext, 150);
+      });
+      starsRow.appendChild(b);
+      starBtns.push(b);
+    }
+
+    function currentVal() {
+      return answers[idx] === null ? 0 : answers[idx];
+    }
+
+    function paintStars() {
+      const val = hover !== null ? hover : currentVal();
+      starBtns.forEach((b, i) => b.classList.toggle('is-lit', i < val));
+      scoreReadout.innerHTML = `<strong>${val}</strong> / 10`;
+    }
+
+    function renderQuestion() {
+      const q = QUESTIONS[idx];
+      const cat = CATEGORIES.find(c => c.id === q.cat);
+      topCounter.textContent = `${String(idx + 1).padStart(2, '0')} / ${QUESTIONS.length}`;
+      progressFill.style.width = `${((idx + 1) / QUESTIONS.length) * 100}%`;
+      qCat.textContent = cat.label;
+      qOpt.hidden = !q.optional;
+      qTitle.textContent = q.title;
+      qPrompt.textContent = q.prompt;
+      const bodyEl = qTitle.parentElement;
+      bodyEl.style.animation = 'none';
+      void bodyEl.offsetWidth;
+      bodyEl.style.animation = '';
+      btnPrev.disabled = idx === 0;
+      btnNext.textContent = idx === QUESTIONS.length - 1 ? 'Finish →' : 'Next →';
+      hover = null;
+      paintStars();
+    }
+
+    function commitAndNext() {
+      clearTimeout(advanceTimer);
+      if (answers[idx] === null) answers[idx] = 0;
+      if (idx < QUESTIONS.length - 1) {
+        idx++;
+        renderQuestion();
+      } else {
+        renderResults();
+      }
+    }
+
+    function skipCurrent() {
+      clearTimeout(advanceTimer);
+      answers[idx] = null;
+      if (idx < QUESTIONS.length - 1) {
+        idx++;
+        renderQuestion();
+      } else {
+        renderResults();
+      }
+    }
+
+    function computeScores() {
+      const catResults = CATEGORIES.map(cat => {
+        const vals = QUESTIONS
+          .map((q, i) => (q.cat === cat.id ? answers[i] : undefined))
+          .filter(v => v !== undefined && v !== null);
+        const total = QUESTIONS.filter(q => q.cat === cat.id).length;
+        const avg10 = vals.length ? vals.reduce((a, b) => a + b, 0) / vals.length : null;
+        return { ...cat, answered: vals.length, total, avg10 };
+      });
+
+      const active = catResults.filter(c => c.avg10 !== null);
+      const weightSum = active.reduce((s, c) => s + c.weight, 0);
+      const score10 = weightSum > 0
+        ? active.reduce((s, c) => s + c.avg10 * c.weight, 0) / weightSum
+        : 0;
+      const score5Exact = score10 / 2;
+      const score5Lb = Math.max(0, Math.min(5, Math.round(score5Exact * 2) / 2));
+      const rated = answers.filter(a => a !== null).length;
+
+      return { catResults, score10, score5Exact, score5Lb, rated };
+    }
+
+    function renderLbStars(el, rating) {
+      el.innerHTML = '';
+      for (let i = 1; i <= 5; i++) {
+        const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+        svg.setAttribute('viewBox', '0 0 24 24');
+        if (rating >= i) {
+          svg.innerHTML = '<path fill="#ffffff" d="M12 2.25l2.92 6.18 6.8.91-4.96 4.74 1.24 6.75L12 17.57l-6 3.26 1.24-6.75L2.28 9.34l6.8-.91L12 2.25z"/>';
+        } else if (rating >= i - 0.5) {
+          const gid = `h-${i}`;
+          svg.innerHTML = `<defs><linearGradient id="${gid}"><stop offset="50%" stop-color="#ffffff"/><stop offset="50%" stop-color="rgba(255,255,255,0.14)"/></linearGradient></defs><path fill="url(#${gid})" d="M12 2.25l2.92 6.18 6.8.91-4.96 4.74 1.24 6.75L12 17.57l-6 3.26 1.24-6.75L2.28 9.34l6.8-.91L12 2.25z"/>`;
+        } else {
+          svg.innerHTML = '<path fill="rgba(255,255,255,0.14)" d="M12 2.25l2.92 6.18 6.8.91-4.96 4.74 1.24 6.75L12 17.57l-6 3.26 1.24-6.75L2.28 9.34l6.8-.91L12 2.25z"/>';
+        }
+        el.appendChild(svg);
+      }
+    }
+
+    function renderResults() {
+      screenQuiz.hidden = true;
+      screenResult.hidden = false;
+      topCounter.textContent = 'Done';
+
+      const { catResults, score10, score5Exact, score5Lb, rated } = computeScores();
+      document.getElementById('res-title').textContent = filmTitle.value.trim() || 'Untitled Film';
+      document.getElementById('res-10').textContent = rated ? `${score10.toFixed(2)}` : '—';
+      document.getElementById('res-meta').textContent = `${rated} / ${QUESTIONS.length} rated`;
+      document.getElementById('res-lb').textContent = rated ? `${score5Lb.toFixed(1)} ★` : '—';
+      document.getElementById('res-5-exact').textContent = rated ? `${score5Exact.toFixed(2)} / 5.00` : 'No criteria rated';
+      renderLbStars(document.getElementById('res-lb-stars'), rated ? score5Lb : 0);
+
+      const breakdown = document.getElementById('res-breakdown');
+      breakdown.innerHTML = '';
+      catResults.forEach(c => {
+        const li = document.createElement('li');
+        li.innerHTML = `
+          <span class="kv-name">${c.name}<span class="kv-weight">${c.weight}×</span></span>
+          <span class="kv-val">${c.avg10 !== null ? `${c.avg10.toFixed(2)} / 10` : 'Skipped'}</span>
+        `;
+        breakdown.appendChild(li);
+      });
+
+      reviewList.innerHTML = '';
+      QUESTIONS.forEach((q, i) => {
+        const li = document.createElement('li');
+        li.className = 'review-item';
+        const v = answers[i];
+        li.innerHTML = `
+          <span class="review-q">${i + 1}. ${q.title}</span>
+          <span class="review-a ${v === null ? 'is-skipped' : ''}">${v !== null ? `${v} / 10` : 'Skipped'}</span>
+        `;
+        li.addEventListener('click', () => {
+          idx = i;
+          screenResult.hidden = true;
+          screenQuiz.hidden = false;
+          renderQuestion();
+        });
+        reviewList.appendChild(li);
+      });
+    }
+
+    btnPrev.addEventListener('click', () => {
+      clearTimeout(advanceTimer);
+      if (idx > 0) {
+        idx--;
+        renderQuestion();
+      }
+    });
+
+    btnNext.addEventListener('click', commitAndNext);
+    btnSkip.addEventListener('click', skipCurrent);
+
+    btnReview.addEventListener('click', () => {
+      reviewList.hidden = !reviewList.hidden;
+      btnReview.textContent = reviewList.hidden ? 'Edit Answers' : 'Hide Answers';
+    });
+
+    btnCopy.addEventListener('click', async () => {
+      const { catResults, score10, score5Exact, score5Lb } = computeScores();
+      const title = filmTitle.value.trim() || 'Untitled Film';
+      const lines = [
+        title,
+        `${score10.toFixed(2)} / 10 · Letterboxd: ${score5Lb.toFixed(1)}★ (${score5Exact.toFixed(2)} / 5)`,
+        ...catResults.map(c => `${c.name}: ${c.avg10 !== null ? c.avg10.toFixed(2) + '/10' : 'Skipped'}`)
+      ];
+      try {
+        await navigator.clipboard.writeText(lines.join('\n'));
+        btnCopy.textContent = 'Copied';
+        setTimeout(() => { btnCopy.textContent = 'Copy'; }, 1400);
+      } catch {}
+    });
+
+    btnReset.addEventListener('click', () => {
+      answers.fill(null);
+      idx = 0;
+      filmTitle.value = '';
+      reviewList.hidden = true;
+      btnReview.textContent = 'Edit Answers';
+      screenResult.hidden = true;
+      screenQuiz.hidden = false;
+      renderQuestion();
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (screenQuiz.hidden || document.activeElement === filmTitle) return;
+      if (e.key >= '0' && e.key <= '9') {
+        clearTimeout(advanceTimer);
+        answers[idx] = Number(e.key);
+        paintStars();
+        advanceTimer = setTimeout(commitAndNext, 150);
+      } else if (e.key === '=') {
+        clearTimeout(advanceTimer);
+        answers[idx] = 10;
+        paintStars();
+        advanceTimer = setTimeout(commitAndNext, 150);
+      } else if (e.key.toLowerCase() === 's') {
+        skipCurrent();
+      } else if (e.key === 'Enter') {
+        commitAndNext();
+      } else if (e.key === 'ArrowLeft' && idx > 0) {
+        idx--;
+        renderQuestion();
+      }
+    });
+
+    renderQuestion();
+  </script>
+</body>
+</html>
